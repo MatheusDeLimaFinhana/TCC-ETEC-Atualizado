@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento - TCC</title>
+    <link rel="stylesheet" href="exibição.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>MENU</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../index.html"><i class="fas fa-home"></i> <span>Início</span></a></li>
+                    <li><a href="../iniciar/iniciar.html"><i class="fas fa-microchip"></i> <span>Projeto</span></a></li>
+                    <li><a href="exibição.html" class="active"><i class="fas fa-desktop"></i> <span>Exibição</span></a></li>
+                    <li><a href="../personalizar/personalizar.html"><i class="fas fa-edit"></i> <span>Personalizar</span></a></li>
+                    <li><a href="../equipe/equipe.html"><i class="fas fa-users"></i> <span>Equipe</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="dashboard-container">
+            <h1 class="page-title">Monitoramento Real-Time</h1>
+
+            <div class="monitor-layout">
+                <section class="video-section">
+                    <div class="card-header">
+                        <i class="fas fa-video"></i> ESP32-CAM STREAM
+                    </div>
+                    <div id="video-placeholder">
+                        <div class="loader"></div>
+                        <p>Aguardando sinal do feed...</p>
+                    </div>
+                </section>
+
+                <section class="status-section">
+                    <div class="card">
+                        <h4>STATUS DO SISTEMA</h4>
+                        <div class="status-indicator">
+                            <span class="dot active" id="status-dot"></span>
+                            <span id="status-text">ONLINE</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>NÍVEL DE RAÇÃO</h4>
+                        <div class="progress-bar-container">
+                            <div id="fuel-level" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="level-info">
+                            <span id="level-value">0</span>% disponível
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>ÚLTIMA ATUALIZAÇÃO</h4>
+                        <p id="timestamp" class="tech-font">--:--:--</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="exibição.js"></script>
+</body>
+</html>

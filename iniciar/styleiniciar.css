@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --primary-red: #ff0000;
+    --dark-bg: #0b0b0b;
+    --sidebar-width: 260px;
+    --transition-speed: 0.3s;
+    --card-bg: #151515;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #000;
+    background-image: 
+        linear-gradient(to right, #150000 1px, transparent 1px),
+        linear-gradient(to bottom, #150000 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: white;
+}
+
+/* --- SIDEBAR (CONFORME SEU MODELO) --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--dark-bg);
+    border-right: 2px solid var(--primary-red);
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.sidebar-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-red);
+    font-size: 1.5rem;
+    letter-spacing: 5px; /* Ajustei para caber melhor na largura */
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.sidebar-nav ul { list-style: none; }
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 18px 25px;
+    text-decoration: none;
+    color: #bbb;
+    transition: all var(--transition-speed);
+    border-left: 5px solid transparent;
+}
+
+.sidebar-nav li a i { margin-right: 15px; width: 20px; }
+
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(255, 0, 0, 0.1) 0%, transparent 100%);
+    border-left: 5px solid var(--primary-red);
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.container {
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    min-height: 100vh;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-red);
+    text-align: center;
+    margin: 40px 0;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+/* --- GRID DE CARDS --- */
+.component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.component-card {
+    background-color: var(--card-bg);
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.component-card:hover {
+    transform: translateY(-10px);
+    border-bottom: 3px solid var(--primary-red);
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.1);
+}
+
+.icon-red {
+    color: var(--primary-red);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* --- TABELA TÉCNICA --- */
+.specs-table {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    background: rgba(20, 20, 20, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #333;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #222;
+}
+
+.spec-key { color: #aaa; font-weight: 300; }
+.spec-value { color: var(--primary-red); font-family: 'Orbitron', sans-serif; font-size: 0.8rem; }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        top: 0;
+        border-right: none;
+        border-bottom: 2px solid var(--primary-red);
+    }
+
+    .sidebar-nav ul { display: flex; justify-content: space-around; }
+    .sidebar-nav li a span { display: none; } /* Esconde texto no mobile para caber ícones */
+    .sidebar-header { padding: 15px; }
+
+    .container {
+        margin-left: 0;
+        padding-top: 140px;
+    }
+
+    .specs-table { grid-template-columns: 1fr; }
+}
