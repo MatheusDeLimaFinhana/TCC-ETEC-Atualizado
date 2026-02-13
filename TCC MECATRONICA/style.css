@@ -1,0 +1,222 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --primary-red: #ff0000;
+    --dark-bg: #0b0b0b;
+    --sidebar-width: 260px;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #000;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* --- SIDEBAR (DESKTOP) --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--dark-bg);
+    border-right: 2px solid var(--primary-red);
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.sidebar-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-red);
+    font-size: 1.5rem;
+    letter-spacing: 10px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 18px 25px;
+    text-decoration: none;
+    color: #bbb;
+    transition: all var(--transition-speed);
+    border-left: 5px solid transparent;
+}
+
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(255, 0, 0, 0.1) 0%, transparent 100%);
+    border-left: 5px solid var(--primary-red);
+}
+
+/* --- CONTEÚDO E ANIMAÇÃO --- */
+.content-credits {
+    flex-grow: 1;
+    margin-left: var(--sidebar-width);
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(0, 0, 0);
+    /* Escurece levemente a imagem */
+}
+
+/* --- RESPONSIVIDADE (CELULAR) --- */
+@media (max-width: 768px) {
+    .page-container {
+        flex-direction: column;
+        padding-top: 130px;
+        /* Abre espaço para o menu fixo no topo */
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        top: 0;
+        left: 0;
+        border-right: none;
+        border-bottom: 2px solid var(--primary-red);
+    }
+
+    .sidebar-header {
+        padding: 15px;
+    }
+
+    .sidebar-nav ul {
+        display: flex;
+        justify-content: center;
+        padding-bottom: 10px;
+    }
+
+    .sidebar-nav li a {
+        padding: 8px 12px;
+        font-size: 13px;
+        border-left: none;
+    }
+}
+
+
+/* --- AJUSTE DO CONTEÚDO PARA NÃO CONFLITAR COM A SIDEBAR --- */
+
+.content-credits {
+    flex-grow: 1;
+    margin-left: var(--sidebar-width);
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: flex; /* Mantém o flex para centralizar o conteúdo interno */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.4);
+    
+    /* O fundo de grade agora fica aqui, não no body */
+    background-image: 
+        linear-gradient(to right, #150000 1px, transparent 1px),
+        linear-gradient(to bottom, #150000 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: var(--neon-red);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* --- ELEMENTOS DO TCC (DENTRO DO CONTAINER) --- */
+
+.container-tcc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+}
+
+.header-svg {
+    width: 450px;
+    height: auto;
+    filter: drop-shadow(0 0 8px var(--neon-red));
+    margin-bottom: -10px;
+}
+
+/* Título Principal - Ajustei para h1 para não conflitar com o h2 da sidebar */
+.tcc-title {
+    font-size: 5.5rem;
+    margin: 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 900;
+    color: var(--neon-red);
+    text-shadow: 0 0 15px var(--neon-red), 0 0 30px #800000;
+}
+
+.divider-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 450px;
+    margin: 5px 0;
+}
+
+.line {
+    flex-grow: 1;
+    height: 2px;
+    background: var(--neon-red);
+    box-shadow: 0 0 10px var(--neon-red);
+}
+
+.diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--neon-red);
+    transform: rotate(45deg);
+    margin: 0 15px;
+    box-shadow: 0 0 15px var(--neon-red);
+}
+
+.tcc-subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    color: var(--neon-red);
+    text-shadow: 0 0 5px var(--neon-red);
+    opacity: 0.9;
+}
+
+.dots {
+    margin-top: 30px;
+    letter-spacing: 8px;
+    font-size: 0.8rem;
+    color: var(--neon-red);
+    opacity: 0.8;
+}
+
+/* Ajuste para Mobile */
+@media (max-width: 768px) {
+    .content-credits {
+        margin-left: 0;
+        width: 100%;
+        height: calc(100vh - 130px); /* Desconta a altura do menu topo */
+    }
+    .tcc-title {
+        font-size: 2rem;
+    }
+}

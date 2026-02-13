@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --primary-red: #ff0000;
+    --dark-bg: #0b0b0b;
+    --sidebar-width: 260px;
+    --transition-speed: 0.3s;
+    --card-bg: rgba(20, 20, 20, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #000;
+    background-image: 
+        linear-gradient(to right, #150000 1px, transparent 1px),
+        linear-gradient(to bottom, #150000 1px, transparent 1px);
+    background-size: 50px 50px;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- SIDEBAR (PADRÃO TCC) --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--dark-bg);
+    border-right: 2px solid var(--primary-red);
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.sidebar-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-red);
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.sidebar-nav ul { list-style: none; }
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 18px 25px;
+    text-decoration: none;
+    color: #bbb;
+    transition: all var(--transition-speed);
+    border-left: 5px solid transparent;
+}
+
+.sidebar-nav li a:hover,
+.sidebar-nav li a.active {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(255, 0, 0, 0.1) 0%, transparent 100%);
+    border-left: 5px solid var(--primary-red);
+}
+
+.sidebar-nav li a i { margin-right: 15px; }
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.content-personalizar {
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    min-height: 100vh;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary-red);
+    text-align: center;
+    margin: 40px 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+/* --- GRID E CARDS --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card:hover {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.1);
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: var(--primary-red);
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.card-desc {
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 15px;
+}
+
+/* --- ELEMENTOS ESPECÍFICOS --- */
+.peso-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.barra-container {
+    width: 30px;
+    height: 120px;
+    background: #111;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    position: relative;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.barra-progresso-vertical {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(to top, #800000, #ff0000);
+    height: 0%;
+    transition: height 0.4s ease-out;
+}
+
+.slider-vertical {
+    width: 100%;
+    accent-color: var(--primary-red);
+    cursor: pointer;
+}
+
+.display-circular {
+    width: 130px;
+    height: 130px;
+    border: 4px solid #222; /* Cor padrão inicial */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: all 0.4s ease; /* Faz a cor mudar suavemente */
+}
+
+.nivel-porcentagem {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+}
+
+.status-bolinha {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background: #28a745;
+    box-shadow: 0 0 8px currentColor;
+}
+
+/* --- INPUTS E BOTÕES --- */
+.input-tempo {
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 12px;
+    border-radius: 5px;
+    font-family: 'Orbitron';
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.input-tempo:focus { border-color: var(--primary-red); }
+
+.btn-adicionar {
+    background: var(--primary-red);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-adicionar:hover {
+    background: #cc0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+.lista-horarios {
+    width: 100%;
+    margin-top: 20px;
+    max-height: 150px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.lista-horarios li {
+    background: #111;
+    margin-bottom: 8px;
+    padding: 10px 15px;
+    border-left: 3px solid var(--primary-red);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        top: 0;
+        border-right: none;
+        border-bottom: 2px solid var(--primary-red);
+    }
+    .sidebar-header { padding: 15px; }
+    .sidebar-nav ul { display: flex; justify-content: space-around; }
+    .sidebar-nav li a span { display: none; }
+    
+    .content-personalizar {
+        margin-left: 0;
+        padding-top: 120px;
+    }
+}
+
+.lista-horarios li {
+    display: flex;
+    justify-content: space-between; /* Alinha horário na esquerda, gramas no centro e lixeira na direita */
+    align-items: center;
+}
+
+/* Adicione ao final do arquivo personalizar.css */
+
+.fa-bounce {
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+#btn-dispensar {
+    width: 100%;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+#status-dispensa {
+    transition: all 0.5s ease;
+}
+
+.toast-mensagem {
+    background: var(--dark-bg);
+    color: white;
+    border-left: 5px solid var(--primary-red);
+    padding: 15px 25px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast-mensagem i {
+    color: var(--primary-red);
+}
